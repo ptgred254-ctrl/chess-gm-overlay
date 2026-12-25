@@ -1,0 +1,57 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    name: Assemble Debug APK (Offline Chess GM Overlay)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Verify assets directory exists (no heavy models required)
+        run: |
+          mkdir -p app/src/main/assets
+          ls -la app/src/main/assets
+
+      - name: Run Unit Tests (Chess Engine & FEN)
+        run: gradle testDebugUnitTest --stacktrace --no-daemon
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace --no-daemon
+
+      - name: Rename APK Artifact
+        run: |
+          ls -lh app/build/outputs/apk/debug/
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/ChessGMOverlay-debug.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChessGMOverlay-debug-apk
+          path: app/build/outputs/apk/debug/ChessGMOverlay-debug.apk
+          retention-days: 30

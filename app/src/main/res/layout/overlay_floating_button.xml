@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:background="@drawable/bg_floating_circle">
+
+    <ImageView
+        android:id="@+id/iv_floating_icon"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:contentDescription="Nút hỗ trợ cờ vua"
+        android:src="@drawable/ic_chess_knight" />
+
+    <View
+        android:id="@+id/dot_status"
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/bg_status_dot" />
+
+</FrameLayout>

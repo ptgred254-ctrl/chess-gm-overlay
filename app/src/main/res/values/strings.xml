@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Chess GM Overlay</string>
+    <string name="subtitle_offline">100% Offline • Không quyền INTERNET • Tối ưu 4–6GB RAM</string>
+</resources>
